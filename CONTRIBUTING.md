@@ -21,7 +21,7 @@ ID 写成 `<命名空间>.<插件名>`，例如 `alice.home-menu`。两段都以
 
 ```sh
 PYTHONPATH="$NEOMEGA_TOOLKIT/sdk/python" python3 tools/check-plugins.py
-python3 -m unittest discover -s tests
+PYTHONPATH="$NEOMEGA_TOOLKIT/sdk/python" python3 tools/run-tests.py
 python3 tools/package-plugin.py plugins/<目录> --output /tmp/review.zip
 ```
 
