@@ -9,7 +9,7 @@ ID 写成 `<命名空间>.<插件名>`，例如 `alice.home-menu`。两段都以
 | 命名空间 | 归属 |
 | --- | --- |
 | 作者的 GitHub 用户名（小写） | 第三方作者；审核时核对 PR 作者 |
-| `neomega` | OmineDev 维护的官方插件 |
+| `neomega` | NEMC Studio 维护的官方插件（沿用既有 `neomega.*` 命名空间以保持 `neomega_runtime` 线上兼容） |
 | `fatalder` | Fatalder 官方集成 |
 | `community`、`example`、`test` | 保留，不收录 |
 
@@ -39,7 +39,7 @@ Host 配置 schema 使用 SDK 支持的 JSON Schema 子集，不能直接采用�
 
 仓库管理员应设置默认分支 PR 审核/检查保护，并允许 Actions 创建 PR；工作流不会更改 GitHub 设置，默认分支限制本身不能证明有人审核过。如果当前设置禁止机器人建 PR，Release 可以已成功而目录 PR 未创建：从 artifact 取 `index.json` 与当前目录核对、保留并发新增条目后人工提交 PR。不要盲目重跑、删除标签或覆盖 Release。任何失败都先核对 tag、Release、制品哈希及候选 PR 的实际状态。
 
-工作流使用仓库 `GITHUB_TOKEN`，不需要新增凭据。发布地址沿用 `OmineDev/neomega-plugins`；分叉仓若自行发布，须显式调整目录 Release 根地址并让消费者选择对应来源，不能冒充官方来源。具体索引合同见 [目录发布说明](docs/catalog-release.md)。
+工作流使用仓库 `GITHUB_TOKEN`，不需要新增凭据。仓库已迁至 `nemc-studio/plugins`，历史发布索引中的 `OmineDev/neomega-plugins` 地址当前沿用以通过 GitHub 重定向保持既有客户端与线上目录兼容；分叉仓若自行发布，须显式调整目录 Release 根地址并让消费者选择对应来源，不能冒充官方来源。具体索引合同见 [目录发布说明](docs/catalog-release.md)。
 
 ## 前置库与市场介绍
 
