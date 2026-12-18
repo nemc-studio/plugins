@@ -175,17 +175,20 @@ class PrepareReleaseTests(unittest.TestCase):
                 manifest_path = root / 'plugins/fatalder-cloud-import/manifest.json'
                 manifest = json.loads(manifest_path.read_text())
                 catalog = json.loads((root / 'catalog/index.json').read_text())
-                manifest['version'] = next(entry['version'] for entry in reversed(catalog['plugins']) if entry['plugin_id'] == manifest['id'])
+                latest = next(entry['version'] for entry in reversed(catalog['plugins']) if entry['plugin_id'] == manifest['id'])
+                manifest['version'] = latest
                 manifest_path.write_text(json.dumps(manifest))
                 with self.assertRaisesRegex(ValueError, 'already catalogued'):
                     prepare.prepare('fatalder-cloud-import', root / 'out')
-                manifest['version'] = '1.2.1'
+                major, minor, patch_num = (int(part) for part in latest.split('.'))
+                next_version = f'{major}.{minor}.{patch_num + 1}'
+                manifest['version'] = next_version
                 manifest_path.write_text(json.dumps(manifest))
                 prepare.prepare('fatalder-cloud-import', root / 'out')
                 original = json.loads((root / 'catalog/index.json').read_text())
                 candidate = json.loads((root / 'out/index.json').read_text())
                 added = [entry for entry in candidate['plugins'] if entry not in original['plugins']]
                 self.assertEqual([entry for entry in candidate['plugins'] if entry in original['plugins']], original['plugins'])
-                self.assertEqual([(entry['plugin_id'], entry['version']) for entry in added], [('fatalder.cloud-import', '1.2.1')])
+                self.assertEqual([(entry['plugin_id'], entry['version']) for entry in added], [('fatalder.cloud-import', next_version)])
                 self.assertEqual(added[0]['permissions'], manifest['permissions'])
-                self.assertTrue((root / 'out/SHA256SUMS').read_text().endswith('  fatalder.cloud-import-1.2.1.zip\n'))
+                self.assertTrue((root / 'out/SHA256SUMS').read_text().endswith(f'  fatalder.cloud-import-{next_version}.zip\n'))

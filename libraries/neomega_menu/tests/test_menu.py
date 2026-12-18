@@ -6,10 +6,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from neomega_runtime import Event, PluginContext
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.managed import IPCRejected
-from neomega_runtime.operations import Operations, OperationSubmissionError
+from nemc_runtime import Event, PluginContext
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.managed import IPCRejected
+from nemc_runtime.operations import Operations, OperationSubmissionError
 import neomega_menu as menu
 
 PLAYER = {'name': '玩家', 'uuid': 'u1', 'xuid': '42'}

@@ -37,7 +37,7 @@ def run_plugin_checks(plugin: Path, meta: dict, manifest: dict, packager) -> dic
     started = time.monotonic()
     label = manifest['id']
     outputs: list[str] = []
-    with tempfile.TemporaryDirectory(prefix='neomega-check-') as staged:
+    with tempfile.TemporaryDirectory(prefix='nemc-check-') as staged:
         paths = [str(plugin)]
         if meta.get('libraries'):
             for rel, raw in packager.bundled_files(plugin, meta).items():

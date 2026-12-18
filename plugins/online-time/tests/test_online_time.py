@@ -10,10 +10,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from neomega_runtime import Event, PluginContext, ProtocolError, ServiceRejected
-from neomega_runtime.managed import IPCRejected, ManagedPeer
-from neomega_runtime.operations import Operations
-from neomega_runtime.services import ServiceWaitTimeout
+from nemc_runtime import Event, PluginContext, ProtocolError, ServiceRejected
+from nemc_runtime.managed import IPCRejected, ManagedPeer
+from nemc_runtime.operations import Operations
+from nemc_runtime.services import ServiceWaitTimeout
 from main import OnlineTime, Reward, Settings
 
 PLAYER = {'name': '玩家', 'uuid': 'u1', 'xuid': '42'}

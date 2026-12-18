@@ -11,10 +11,10 @@
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, ServiceRejected, player_target)
-from neomega_runtime.managed import IPCRejected
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.managed import IPCRejected
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
 
 
 @dataclass(frozen=True)

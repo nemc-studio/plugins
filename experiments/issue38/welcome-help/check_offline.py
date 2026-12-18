@@ -5,10 +5,10 @@ import json
 import logging
 from types import SimpleNamespace
 
-from neomega_runtime import Event, PlayerNotFound
-from neomega_runtime.notifications import Notifications
-from neomega_runtime.operations import Operations
-from neomega_runtime.storage import Storage
+from nemc_runtime import Event, PlayerNotFound
+from nemc_runtime.notifications import Notifications
+from nemc_runtime.operations import Operations
+from nemc_runtime.storage import Storage
 from main import WelcomeHelp, WELCOME, HELP
 
 

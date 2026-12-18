@@ -5,8 +5,8 @@ import hashlib
 import time
 import uuid
 
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.services import ServiceRejected, service
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.services import ServiceRejected, service
 from neomega_world import digest, position
 
 UNRESOLVED_REMOTE_STATES = ('unknown', 'pending', 'timed_out', 'interrupted')

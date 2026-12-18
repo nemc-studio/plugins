@@ -7,8 +7,8 @@ import json
 import re
 from uuid import UUID
 
-from neomega_runtime import Plugin, find_player, player_target
-from neomega_runtime.players import PlayerNotFound, AmbiguousPlayer
+from nemc_runtime import Plugin, find_player, player_target
+from nemc_runtime.players import PlayerNotFound, AmbiguousPlayer
 
 
 @dataclass(frozen=True)

@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from neomega_runtime.services import ServiceRejected
+from nemc_runtime.services import ServiceRejected
 
 from fatalder_plugin.controller import Controller, STATE, history_key, now
 from fatalder_plugin.services import ServiceAdapter

@@ -14,9 +14,9 @@ Python 3.10+；`AGENT` 指向 neomega-framework checkout。在插件仓根目录
 export AGENT=/path/to/neomega-framework
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$AGENT/sdk/python" python3 experiments/issue38/welcome-help/check_offline.py
 mkdir -p dist/tmp
-TMPDIR="$PWD/dist/tmp" GOCACHE="$PWD/dist/go-cache" GOWORK=off GOPROXY=off GOTOOLCHAIN=go1.26.0 go -C "$AGENT" build -o "$PWD/dist/neomega-plugin-check" ./cmd/neomega-plugin-check
-python3 "$AGENT/scripts/runtime-plugins.py" --checker "$PWD/dist/neomega-plugin-check" pack experiments/issue38/welcome-help dist/welcome-help.zip
-python3 "$AGENT/scripts/runtime-plugins.py" --checker "$PWD/dist/neomega-plugin-check" check dist/welcome-help.zip
+TMPDIR="$PWD/dist/tmp" GOCACHE="$PWD/dist/go-cache" GOWORK=off GOPROXY=off GOTOOLCHAIN=go1.26.0 go -C "$AGENT" build -o "$PWD/dist/nemc-plugin-check" ./cmd/nemc-plugin-check
+python3 "$AGENT/scripts/runtime-plugins.py" --checker "$PWD/dist/nemc-plugin-check" pack experiments/issue38/welcome-help dist/welcome-help.zip
+python3 "$AGENT/scripts/runtime-plugins.py" --checker "$PWD/dist/nemc-plugin-check" check dist/welcome-help.zip
 ```
 
 核对脚本使用真实 SDK Event、Storage、Transaction、Operations 与 Notifications，并以内存 IPC 同行替代 Host。验证欢迎语、三行帮助、无关聊天、离线玩家、不同投递令牌、插件对象重建、并发重复事件和 unknown 不重发。它验证插件决策与 SDK 意图，未验证真实 Host 的持久性、游戏发送或玩家画面。打包检查只验证制品结构与 manifest。

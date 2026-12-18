@@ -10,10 +10,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from neomega_runtime import PluginContext, ProtocolError
-from neomega_runtime.game import Commands
-from neomega_runtime.managed import IPCRejected, ManagedPeer
-from neomega_runtime.operations import Operations
+from nemc_runtime import PluginContext, ProtocolError
+from nemc_runtime.game import Commands
+from nemc_runtime.managed import IPCRejected, ManagedPeer
+from nemc_runtime.operations import Operations
 from main import MAX_BROADCAST_BYTES, Settings, Task, TimedCommands, broadcast_commands
 
 BEIJING = timezone(timedelta(hours=8))

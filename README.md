@@ -1,6 +1,6 @@
 # NEMC Studio Plugins（`nemc-studio/plugins`）
 
-[NEMC Studio](https://github.com/nemc-studio) 审核维护的 Minecraft 基岩版业务插件目录与生态仓库（[`nemc-studio/plugins`](https://github.com/nemc-studio/plugins)）。当前保持与现有 `neomega_runtime` 插件契约及既有 `neomega.*` 插件 ID 的完全兼容；社区通过 Pull Request 贡献，维护者审核测试与权限用途后发布，各插件独立版本。Host、SDK 和安装管理由 [NEMC Runtime](https://github.com/nemc-studio/runtime) 维护，Fatalder Worker 与通用 API 保留在 Fatalder。
+[NEMC Studio](https://github.com/nemc-studio) 审核维护的 Minecraft 基岩版业务插件目录与生态仓库（[`nemc-studio/plugins`](https://github.com/nemc-studio/plugins)）。当前基于 `nemc_runtime` 插件契约并保留既有 `neomega.*` 插件 ID 兼容；社区通过 Pull Request 贡献，维护者审核测试与权限用途后发布，各插件独立版本。Host、SDK 和安装管理由 [NEMC Runtime](https://github.com/nemc-studio/runtime) 维护，Fatalder Worker 与通用 API 保留在 Fatalder。
 
 | 插件 | ID | 源码与安装说明 |
 | --- | --- | --- |

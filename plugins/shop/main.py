@@ -10,11 +10,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import uuid
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, ProtocolError, ServiceRejected, player_target)
-from neomega_runtime.managed import IPCError
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime.managed import IPCError
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.storage import CommitUncertain
 import neomega_menu as menu
 
 ECONOMY = 'plugin.neomega.economy.'

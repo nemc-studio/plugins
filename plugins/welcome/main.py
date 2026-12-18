@@ -10,11 +10,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import json
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, CommandResult, Event, Plugin,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, CommandResult, Event, Plugin,
                              PluginContext, PlayerNotFound, ProtocolError, player_target)
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.operations import OperationWaitTimeout
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.operations import OperationWaitTimeout
+from nemc_runtime.storage import CommitUncertain
 
 RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0)
 COMMAND_WAIT_TIMEOUT = 35.0

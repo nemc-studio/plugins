@@ -11,13 +11,13 @@ import time
 import uuid
 from pathlib import Path
 
-from neomega_runtime import Plugin
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.services import service, ServiceRejected
-from neomega_runtime.bulk import BulkClient, BulkError, snapshot
-from neomega_runtime.subchunk import parse_subchunk
-from neomega_runtime.storage import CommitUncertain
-from neomega_runtime.managed import IPCError, IPCRejected
+from nemc_runtime import Plugin
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.services import service, ServiceRejected
+from nemc_runtime.bulk import BulkClient, BulkError, snapshot
+from nemc_runtime.subchunk import parse_subchunk
+from nemc_runtime.storage import CommitUncertain
+from nemc_runtime.managed import IPCError, IPCRejected
 
 
 def deadline():

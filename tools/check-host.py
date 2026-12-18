@@ -13,7 +13,7 @@ import urllib.request
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--host', type=Path, required=True)
-p.add_argument('--framework', '--agent', dest='agent', type=Path, required=True, help='neomega-framework checkout with scripts and sdk/python')
+p.add_argument('--framework', '--agent', dest='agent', type=Path, required=True, help='nemc-runtime framework checkout with scripts and sdk/python')
 p.add_argument('package', type=Path)
 a = p.parse_args()
 with tempfile.TemporaryDirectory(prefix='plugin-host-', dir=os.environ.get('TMPDIR')) as folder:
@@ -21,11 +21,11 @@ with tempfile.TemporaryDirectory(prefix='plugin-host-', dir=os.environ.get('TMPD
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
-    env = dict(os.environ, NEOMEGA_AGENT_STATE_DIR=folder,
-        NEOMEGA_AGENT_TOKEN_FILE=str(state / 'token'), NEOMEGA_AGENT_ADDR='127.0.0.1',
-        NEOMEGA_AGENT_PORT=str(port), NEOMEGA_AGENT_INSTANCE_DIR=str(state / 'instances'),
-        NEOMEGA_RUNTIME_PYTHON=sys.executable, NEOMEGA_RUNTIME_SDK=str(a.agent.resolve() / 'sdk/python'),
-        NEOMEGA_RUNTIME_AUTOSTART='0')
+    env = dict(os.environ, NEMC_AGENT_STATE_DIR=folder,
+        NEMC_AGENT_TOKEN_FILE=str(state / 'token'), NEMC_AGENT_ADDR='127.0.0.1',
+        NEMC_AGENT_PORT=str(port), NEMC_AGENT_INSTANCE_DIR=str(state / 'instances'),
+        NEMC_RUNTIME_PYTHON=sys.executable, NEMC_RUNTIME_SDK=str(a.agent.resolve() / 'sdk/python'),
+        NEMC_RUNTIME_AUTOSTART='0')
     child = subprocess.Popen([str(a.host.resolve())], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))

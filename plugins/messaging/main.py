@@ -15,10 +15,10 @@ from urllib.parse import urlsplit
 
 from ws import OneBotSocket
 
-from neomega_runtime import Plugin, ProtocolError, service, ServiceRejected
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.secrets import SecretError
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime import Plugin, ProtocolError, service, ServiceRejected
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.secrets import SecretError
+from nemc_runtime.storage import CommitUncertain
 
 
 def digest(value):

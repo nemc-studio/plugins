@@ -18,12 +18,12 @@ import hashlib
 import math
 import time
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, PacketSubscriptionError,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, PacketSubscriptionError,
                              Plugin, PluginContext, PlayerNotFound, ProtocolError,
                              ServiceRejected, player_target)
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.protocol import StringBytes, packets
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.protocol import StringBytes, packets
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
 
 DIMENSIONS = {0: 'overworld', 1: 'nether', 2: 'the_end'}
 DIMENSION_NAMES = {0: '主世界', 1: '下界', 2: '末地'}

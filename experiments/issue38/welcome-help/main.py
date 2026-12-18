@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 
-from neomega_runtime import Event, Plugin, PluginContext, PlayerNotFound
+from nemc_runtime import Event, Plugin, PluginContext, PlayerNotFound
 
 HELP = "服务器帮助\n请友善交流，遵守服务器规则。\n遇到问题请联系管理员。"
 WELCOME = "欢迎来到服务器！输入 !帮助 查看服务器帮助。"

@@ -9,10 +9,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from neomega_runtime import ChatRouter, Event, PlayerNotFound, PluginContext, ProtocolError, ServiceRejected
-from neomega_runtime.managed import IPCRejected, ManagedPeer
-from neomega_runtime.operations import OperationSubmissionError, Operations
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime import ChatRouter, Event, PlayerNotFound, PluginContext, ProtocolError, ServiceRejected
+from nemc_runtime.managed import IPCRejected, ManagedPeer
+from nemc_runtime.operations import OperationSubmissionError, Operations
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
 from main import Economy, Settings
 
 PLAYER = {'name': '玩家', 'uuid': 'u1', 'xuid': '42'}

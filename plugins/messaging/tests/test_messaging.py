@@ -14,14 +14,14 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from neomega_runtime import Event, PluginContext, ProtocolError, ServiceRejected
-from neomega_runtime.config import load_config
-from neomega_runtime.config_errors import ConfigError
-from neomega_runtime.config_schema import check_config_schema, validate_config
-from neomega_runtime.managed import IPCRejected, ManagedPeer
-from neomega_runtime.secrets import SecretError
-from neomega_runtime.services import ServiceCallContext
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime import Event, PluginContext, ProtocolError, ServiceRejected
+from nemc_runtime.config import load_config
+from nemc_runtime.config_errors import ConfigError
+from nemc_runtime.config_schema import check_config_schema, validate_config
+from nemc_runtime.managed import IPCRejected, ManagedPeer
+from nemc_runtime.secrets import SecretError
+from nemc_runtime.services import ServiceCallContext
+from nemc_runtime.storage import CommitUncertain
 
 import example
 from main import Messaging, Route, Settings, digest
@@ -223,7 +223,7 @@ class MessagingUnitTests(unittest.IsolatedAsyncioTestCase):
         self.plugin = Messaging()
         self.ctx = PluginContext(SimpleNamespace(peer=self.host, log=logging.getLogger('messaging-test')), self.data_dir)
         self.ctx.capabilities = {'session': 's1'}
-        from neomega_runtime.operations import Operations
+        from nemc_runtime.operations import Operations
         self.ctx._operations = Operations(self.host, 's1')
         self.ctx.config = Settings(
             routes=[

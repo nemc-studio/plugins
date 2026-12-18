@@ -1,5 +1,5 @@
 """Native neomega service plugin; credentials are resolved only when needed."""
-from neomega_runtime import Plugin
+from nemc_runtime import Plugin
 from fatalder_plugin.settings import Settings
 from fatalder_plugin.client import WorkerClient
 from fatalder_plugin.operator import Operator

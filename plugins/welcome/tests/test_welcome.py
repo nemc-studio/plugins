@@ -9,9 +9,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, Mock, patch
 
-from neomega_runtime import Event, PlayerNotFound, PluginContext, find_player
-from neomega_runtime.managed import IPCRejected, ManagedPeer
-from neomega_runtime.operations import Operations
+from nemc_runtime import Event, PlayerNotFound, PluginContext, find_player
+from nemc_runtime.managed import IPCRejected, ManagedPeer
+from nemc_runtime.operations import Operations
 from main import Settings, Welcome
 
 PLAYER = {'name': '玩家', 'uuid': 'u1', 'xuid': '42'}

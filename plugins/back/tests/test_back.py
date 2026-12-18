@@ -10,15 +10,15 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from neomega_runtime import (Event, PacketSubscriptionError, PluginContext,
+from nemc_runtime import (Event, PacketSubscriptionError, PluginContext,
                              ProtocolError, ServiceRejected)
-from neomega_runtime.config import load_config
-from neomega_runtime.config_errors import ConfigError
-from neomega_runtime.config_schema import check_config_schema, schema_for_config
-from neomega_runtime.managed import IPCError, IPCRejected, ManagedPeer
-from neomega_runtime.operations import Operations
-from neomega_runtime.protocol import PROTOCOL_VERSION, SCHEMA_ID, StringBytes, packets
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.config import load_config
+from nemc_runtime.config_errors import ConfigError
+from nemc_runtime.config_schema import check_config_schema, schema_for_config
+from nemc_runtime.managed import IPCError, IPCRejected, ManagedPeer
+from nemc_runtime.operations import Operations
+from nemc_runtime.protocol import PROTOCOL_VERSION, SCHEMA_ID, StringBytes, packets
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
 from main import Back, Settings, charge_request_id
 
 ROOT = Path(__file__).resolve().parents[1]

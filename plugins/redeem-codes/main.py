@@ -18,11 +18,11 @@ import re
 import unicodedata
 import uuid
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, ServiceRejected, player_target)
-from neomega_runtime.managed import IPCRejected
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime.managed import IPCRejected
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.storage import CommitUncertain
 
 USAGE = '用法：!兑换 <兑换码>，例如 !兑换 ABC123'
 

@@ -4,7 +4,7 @@
 
 ## 使用
 
-安装后授予 `framework.world.subchunk.request`，并在 Host 开启 `NEOMEGA_OBSERVE_CHUNKS`、为本安装设置 `NEOMEGA_SNAPSHOT_INSTALLATIONS`。配置请求/订阅上限、缓存时效和观察超时，启动服务。消费者声明 `neomega.chunks` 依赖及所调用的 `plugin.neomega.chunks.<方法>` service 权限。
+安装后授予 `framework.world.subchunk.request`，并在 Host 开启 `NEMC_OBSERVE_CHUNKS`、为本安装设置 `NEMC_SNAPSHOT_INSTALLATIONS`。配置请求/订阅上限、缓存时效和观察超时，启动服务。消费者声明 `neomega.chunks` 依赖及所调用的 `plugin.neomega.chunks.<方法>` service 权限。
 
 | 方法 | 输入 | 返回 |
 |---|---|---|

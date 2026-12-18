@@ -3,7 +3,7 @@ import hashlib
 import json
 import secrets
 
-from neomega_runtime.services import ServiceRejected, service
+from nemc_runtime.services import ServiceRejected, service
 from .controller import MAX_SERVICE_HISTORY, TERMINAL, expired, history_key
 from .durable import barrier
 

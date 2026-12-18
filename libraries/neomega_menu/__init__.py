@@ -20,9 +20,9 @@ from datetime import datetime, timedelta, timezone
 import uuid
 import weakref
 
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.managed import IPCError
-from neomega_runtime.operations import OperationSubmissionError
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.managed import IPCError
+from nemc_runtime.operations import OperationSubmissionError
 
 __all__ = ['feed', 'say', 'ask', 'choose', 'confirm']
 

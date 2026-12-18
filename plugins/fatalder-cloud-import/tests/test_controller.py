@@ -11,8 +11,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from neomega_runtime import Event, PluginContext
-from neomega_runtime.operations import Operations
+from nemc_runtime import Event, PluginContext
+from nemc_runtime.operations import Operations
 
 from fatalder_plugin.controller import Controller, chunk_tellraw, now, expired
 from fatalder_plugin.client import WorkerClient
@@ -695,7 +695,7 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
             'rental_server_code': '123456',
             'admin_uuids': ['00000000-0000-4000-8000-000000000001'],
         }
-        with tempfile.TemporaryDirectory() as tmp, patch('neomega_runtime.plugin.Worker', DriveWorker):
+        with tempfile.TemporaryDirectory() as tmp, patch('nemc_runtime.plugin.Worker', DriveWorker):
             (Path(tmp) / 'config.json').write_text(json.dumps(config))
             await CloudImport().serve(peer, data_dir=tmp)
         self.assertEqual([c['delivery_token'] for c in commits], ['dt1'])

@@ -9,12 +9,12 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from neomega_runtime import PluginContext, ServiceRejected
-from neomega_runtime.config import load_config
-from neomega_runtime.config_schema import check_config_schema, schema_for_config
-from neomega_runtime.managed import IPCRejected, ManagedPeer
-from neomega_runtime.operations import Operations
-from neomega_runtime.services import ServiceCallContext
+from nemc_runtime import PluginContext, ServiceRejected
+from nemc_runtime.config import load_config
+from nemc_runtime.config_schema import check_config_schema, schema_for_config
+from nemc_runtime.managed import IPCRejected, ManagedPeer
+from nemc_runtime.operations import Operations
+from nemc_runtime.services import ServiceCallContext
 from datetime import datetime, timedelta, timezone
 
 import examples

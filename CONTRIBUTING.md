@@ -9,7 +9,7 @@ ID 写成 `<命名空间>.<插件名>`，例如 `alice.home-menu`。两段都以
 | 命名空间 | 归属 |
 | --- | --- |
 | 作者的 GitHub 用户名（小写） | 第三方作者；审核时核对 PR 作者 |
-| `neomega` | NEMC Studio 维护的官方插件（沿用既有 `neomega.*` 命名空间以保持 `neomega_runtime` 线上兼容） |
+| `neomega` | NEMC Studio 维护的官方插件（沿用既有 `neomega.*` 命名空间以保持线上插件 ID 兼容，底层统一使用 `nemc_runtime`） |
 | `fatalder` | Fatalder 官方集成 |
 | `community`、`example`、`test` | 保留，不收录 |
 
@@ -20,12 +20,12 @@ ID 写成 `<命名空间>.<插件名>`，例如 `alice.home-menu`。两段都以
 3. 添加业务测试到插件的 `tests/`，运行下列命令。PR 说明权限变化、许可证来源、迁移影响以及已完成的验证。维护者审核源码、白名单和包内容后合入；自动检查不替代人工审核。
 
 ```sh
-PYTHONPATH="$NEOMEGA_TOOLKIT/sdk/python" python3 tools/check-plugins.py
-PYTHONPATH="$NEOMEGA_TOOLKIT/sdk/python" python3 tools/run-tests.py
+PYTHONPATH="$NEMC_TOOLKIT/sdk/python" python3 tools/check-plugins.py
+PYTHONPATH="$NEMC_TOOLKIT/sdk/python" python3 tools/run-tests.py
 python3 tools/package-plugin.py plugins/<目录> --output /tmp/review.zip
 ```
 
-本地 `NEOMEGA_TOOLKIT` 指向与目标 Host 匹配的公开工具包解包目录。CI 匿名下载 [1.3.0 Linux amd64 工具包](https://wiki.wuxie233.com/downloads/neomega-toolkit-1.3.0-linux-amd64.tar.gz)，固定 SHA-256 `978a1af47f5139cac81f00ee2de3d847654f612283742fec94f012e8ec6bccaf`，再验证包内 `FILES.sha256`。SDK API 为 1.11，Worker Wire 为 1.0；无需读取私有框架仓库或配置 SDK 凭据。运行各插件 `tests/` 与已有 `tools/check-offline.py`，发布时另用随包原生 checker 校验 ZIP。SDK 仅作开发依赖，不放入插件 ZIP。
+本地 `NEMC_TOOLKIT` 指向与目标 Host 匹配的公开工具包解包目录。CI 匿名下载 [1.3.0 Linux amd64 工具包](https://wiki.wuxie233.com/downloads/neomega-toolkit-1.3.0-linux-amd64.tar.gz)，固定 SHA-256 `978a1af47f5139cac81f00ee2de3d847654f612283742fec94f012e8ec6bccaf`，再验证包内 `FILES.sha256`。SDK API 为 1.11，Worker Wire 为 1.0；无需读取私有框架仓库或配置 SDK 凭据。运行各插件 `tests/` 与已有 `tools/check-offline.py`，发布时另用随包原生 checker 校验 ZIP。SDK 仅作开发依赖，不放入插件 ZIP。
 
 通用打包器只校验社区提交约定，不替代 Host 完整 manifest/schema 校验。社区制品上限为 32 MiB；Polaris 托管安装当前上限为 5 MiB，超过该大小的包只能在支持对应大小的独立 Host/CLI 中安装。ZIP 的文件顺序取自白名单，时间和权限固定；同一源和打包运行时可复现。既有 Fatalder 白名单保持旧打包器字节不变。Host 离线检查仍可使用 `tools/check-host.py`；离线安装不证明实服业务运行成功。
 
@@ -39,7 +39,7 @@ Host 配置 schema 使用 SDK 支持的 JSON Schema 子集，不能直接采用�
 
 仓库管理员应设置默认分支 PR 审核/检查保护，并允许 Actions 创建 PR；工作流不会更改 GitHub 设置，默认分支限制本身不能证明有人审核过。如果当前设置禁止机器人建 PR，Release 可以已成功而目录 PR 未创建：从 artifact 取 `index.json` 与当前目录核对、保留并发新增条目后人工提交 PR。不要盲目重跑、删除标签或覆盖 Release。任何失败都先核对 tag、Release、制品哈希及候选 PR 的实际状态。
 
-工作流使用仓库 `GITHUB_TOKEN`，不需要新增凭据。仓库已迁至 `nemc-studio/plugins`，历史发布索引中的 `OmineDev/neomega-plugins` 地址当前沿用以通过 GitHub 重定向保持既有客户端与线上目录兼容；分叉仓若自行发布，须显式调整目录 Release 根地址并让消费者选择对应来源，不能冒充官方来源。具体索引合同见 [目录发布说明](docs/catalog-release.md)。
+工作流使用仓库 `GITHUB_TOKEN`，不需要新增凭据。仓库已迁至 `nemc-studio/plugins`，新发布统一写入 `nemc-studio/plugins` Release 地址（历史发布索引条目保持不可变，通过 GitHub 重定向兼容旧地址）；分叉仓若自行发布，须显式调整目录 Release 根地址并让消费者选择对应来源，不能冒充官方来源。具体索引合同见 [目录发布说明](docs/catalog-release.md)。
 
 ## 前置库与市场介绍
 

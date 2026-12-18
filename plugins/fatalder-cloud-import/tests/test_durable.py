@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from neomega_runtime.managed import IPCRejected
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime.managed import IPCRejected
+from nemc_runtime.storage import CommitUncertain
 
 from fatalder_plugin.durable import barrier, clear, recover_barrier, save
 

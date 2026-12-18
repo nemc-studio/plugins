@@ -14,9 +14,9 @@ from datetime import datetime, timedelta, timezone
 import math
 import time
 
-from neomega_runtime import AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext, PlayerNotFound
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.managed import IPCError
+from nemc_runtime import AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext, PlayerNotFound
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.managed import IPCError
 
 BOARD = 'board'
 INDEX = 'index'

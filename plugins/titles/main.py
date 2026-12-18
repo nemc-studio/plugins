@@ -14,11 +14,11 @@ import math
 import re
 import time
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, ServiceRejected)
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
 
 ECONOMY_PAY = 'plugin.neomega.economy.pay'
 # 结果不明的扣款可以用同一个 request_id 安全重试；明确的业务拒绝不在其中。

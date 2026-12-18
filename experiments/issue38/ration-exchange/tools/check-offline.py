@@ -9,12 +9,12 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from main import RationExchange, Settings, business_id, inspect, redeem
-from neomega_runtime.plugin import Event
-from neomega_runtime.business import Business
-from neomega_runtime.game import Commands
-from neomega_runtime.managed import IPCRejected
-from neomega_runtime.operations import Operations
-from neomega_runtime.storage import Storage, CommitUncertain
+from nemc_runtime.plugin import Event
+from nemc_runtime.business import Business
+from nemc_runtime.game import Commands
+from nemc_runtime.managed import IPCRejected
+from nemc_runtime.operations import Operations
+from nemc_runtime.storage import Storage, CommitUncertain
 
 
 class Peer:

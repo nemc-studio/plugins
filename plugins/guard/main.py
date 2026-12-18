@@ -16,14 +16,14 @@ import re
 import time
 from uuid import uuid4
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, player_target)
-from neomega_runtime.command_queries import CommandQueries
-from neomega_runtime.game import CommandResult
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.operations import OperationWaitTimeout
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime.command_queries import CommandQueries
+from nemc_runtime.game import CommandResult
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.operations import OperationWaitTimeout
+from nemc_runtime.storage import CommitUncertain
 
 RECORDS = 'records'
 WAIT = 35  # 查询动作期限 30 秒，多等几秒回应。

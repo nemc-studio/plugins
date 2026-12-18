@@ -9,7 +9,7 @@ import re
 import tempfile
 import zipfile
 
-ROOT='https://github.com/OmineDev/neomega-plugins/releases/download/'
+ROOT='https://github.com/nemc-studio/plugins/releases/download/'
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -77,7 +77,7 @@ def main():
                     raise ValueError('source ref must be a full commit SHA')
                 if not re.fullmatch(r'plugins/[A-Za-z0-9][A-Za-z0-9_-]*',args.source_path):
                     raise ValueError('source path must identify one plugin directory')
-                entry['source_provenance']={'repository':'https://github.com/OmineDev/neomega-plugins','ref':args.source_ref,'path':args.source_path}
+                entry['source_provenance']={'repository':'https://github.com/nemc-studio/plugins','ref':args.source_ref,'path':args.source_path}
         index=json.loads(args.index.read_text()) if args.index.exists() else {'schema_version':1,'plugins':[]}
         if not isinstance(index,dict) or index.get('schema_version') != 1 or not isinstance(index.get('plugins'),list): raise ValueError('invalid existing index')
         for old in index['plugins']:

@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime.storage import CommitUncertain
 
 
 def barrier(ctx):

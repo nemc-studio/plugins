@@ -10,9 +10,9 @@ from datetime import datetime, timedelta, timezone
 import json
 import re
 
-from neomega_runtime import Plugin, PluginContext, ProtocolError
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime import Plugin, PluginContext, ProtocolError
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.storage import CommitUncertain
 
 MAX_BROADCAST_BYTES = 320
 

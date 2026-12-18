@@ -9,8 +9,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
-from neomega_runtime import Event, PluginContext, ServiceRejected, find_player
-from neomega_runtime.managed import ManagedPeer
+from nemc_runtime import Event, PluginContext, ServiceRejected, find_player
+from nemc_runtime.managed import ManagedPeer
 from main import Players
 
 

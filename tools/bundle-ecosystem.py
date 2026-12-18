@@ -34,11 +34,11 @@ def main():
     revision = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True)
     status = subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain'], capture_output=True, text=True)
     provenance = {'revision': revision.stdout.strip() if revision.returncode == 0 else None, 'worktree_dirty': bool(status.stdout.strip()) if status.returncode == 0 else None}
-    sdk = {'package': 'neomega_runtime', 'version': None, 'source_revision': None, 'source_sha256': None}
+    sdk = {'package': 'nemc_runtime', 'version': None, 'source_revision': None, 'source_sha256': None}
     if args.sdk_source:
-        source = args.sdk_source / 'neomega_runtime'
+        source = args.sdk_source / 'nemc_runtime'
         if not source.is_dir():
-            raise ValueError('SDK source must contain neomega_runtime')
+            raise ValueError('SDK source must contain nemc_runtime')
         sdk_paths = [p for p in sorted(source.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc']
         if any(p.is_symlink() for p in sdk_paths):
             raise ValueError('SDK files must not be symlinks')
@@ -49,9 +49,9 @@ def main():
         status = subprocess.run(['git', '-C', str(source), 'status', '--porcelain', '--', '.'], capture_output=True, text=True)
         sdk['worktree_dirty'] = bool(status.stdout.strip()) if status.returncode == 0 else None
         sdk['license_status'] = 'included' if args.sdk_license else 'not_declared'
-        filename = 'neomega-runtime-sdk-' + (sdk['source_revision'] or 'source')[:12] + '-' + sdk['source_sha256'][:12] + '.zip'
+        filename = 'nemc-runtime-sdk-' + (sdk['source_revision'] or 'source')[:12] + '-' + sdk['source_sha256'][:12] + '.zip'
         with zipfile.ZipFile(args.output / filename, 'w', zipfile.ZIP_DEFLATED) as archive:
-            payload = {'neomega_runtime/' + p.relative_to(source).as_posix(): p.read_bytes() for p in sdk_paths}
+            payload = {'nemc_runtime/' + p.relative_to(source).as_posix(): p.read_bytes() for p in sdk_paths}
             if (args.sdk_source / 'README.md').is_file():
                 payload['README.md'] = (args.sdk_source / 'README.md').read_bytes()
             payload['source.lock.json'] = json.dumps(sdk | {'files': sdk_files}, sort_keys=True, indent=2).encode()

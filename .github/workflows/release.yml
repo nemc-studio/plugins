@@ -33,18 +33,18 @@ jobs:
           mkdir -p "$RUNNER_TEMP/neomega-toolkit"
           tar -xzf "$RUNNER_TEMP/neomega-toolkit.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/neomega-toolkit"
           (cd "$RUNNER_TEMP/neomega-toolkit" && sha256sum --check --quiet FILES.sha256)
-          echo "NEOMEGA_TOOLKIT=$RUNNER_TEMP/neomega-toolkit" >> "$GITHUB_ENV"
+          echo "NEMC_TOOLKIT=$RUNNER_TEMP/neomega-toolkit" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Check and prepare reviewed source
         run: |
           python3 -m unittest discover -s tests
-          PYTHONPATH="$NEOMEGA_TOOLKIT/sdk/python" python3 tools/check-plugins.py
+          PYTHONPATH="$NEMC_TOOLKIT/sdk/python" python3 tools/check-plugins.py
           python3 tools/prepare-release.py "$PLUGIN_DIRECTORY" --source-ref "$GITHUB_SHA"
           cat dist/release/release.env >> "$GITHUB_ENV"
           artifact=$(find dist/release -maxdepth 1 -name '*.zip' -type f)
-          "$NEOMEGA_TOOLKIT/neomega-plugin-check" "$artifact"
+          "$NEMC_TOOLKIT/nemc-plugin-check" "$artifact"
       - name: Keep reviewable candidate even if publication fails
         uses: actions/upload-artifact@v4
         with:

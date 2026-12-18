@@ -8,9 +8,9 @@ from datetime import datetime, timedelta, timezone
 import math
 import time
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, ProtocolError, player_target)
-from neomega_runtime.managed import IPCError
+from nemc_runtime.managed import IPCError
 
 GO, BRING = 'go', 'bring'   # 发起人去对方身边 / 把对方拉到发起人身边
 

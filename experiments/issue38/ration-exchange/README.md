@@ -13,9 +13,9 @@
 ```sh
 mkdir -p dist
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$AGENT/sdk/python" python3 experiments/issue38/ration-exchange/tools/check-offline.py
-(cd "$AGENT" && GOWORK=off GOTOOLCHAIN=go1.26.0 go build -o "$OLDPWD/dist/neomega-plugin-check" ./cmd/neomega-plugin-check)
-python3 "$AGENT/scripts/runtime-plugins.py" --checker dist/neomega-plugin-check pack experiments/issue38/ration-exchange dist/example.ration-exchange-1.0.0.zip
-python3 "$AGENT/scripts/runtime-plugins.py" --checker dist/neomega-plugin-check check dist/example.ration-exchange-1.0.0.zip
+(cd "$AGENT" && GOWORK=off GOTOOLCHAIN=go1.26.0 go build -o "$OLDPWD/dist/nemc-plugin-check" ./cmd/nemc-plugin-check)
+python3 "$AGENT/scripts/runtime-plugins.py" --checker dist/nemc-plugin-check pack experiments/issue38/ration-exchange dist/example.ration-exchange-1.0.0.zip
+python3 "$AGENT/scripts/runtime-plugins.py" --checker dist/nemc-plugin-check check dist/example.ration-exchange-1.0.0.zip
 ```
 
 受限环境可将 `TMPDIR`、`GOCACHE` 设为本仓 `dist/` 下的绝对路径。检查脚本复用参考例的本地 IPC 模拟和真实 SDK，临时 JSON 状态在 `dist/` 创建并自动清理；验证正常、重启后重复、unknown、确定失败、提交响应丢失、余额不足及聊天身份/ACK。显式核对奖励命令为 3 个面包、每笔扣 12 分。无新测试框架，不连接 Host 或游戏，不启动机器人。

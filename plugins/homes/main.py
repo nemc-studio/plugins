@@ -14,9 +14,9 @@ from datetime import datetime, timedelta, timezone
 import math
 import time
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, ProtocolError, player_target)
-from neomega_runtime.managed import IPCRejected
+from nemc_runtime.managed import IPCRejected
 
 DEFAULT_HOME = '家'
 MAX_NAME_LENGTH = 16

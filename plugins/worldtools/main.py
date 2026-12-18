@@ -7,12 +7,12 @@ import json
 import time
 import uuid
 
-from neomega_runtime import Plugin
-from neomega_runtime.artifacts import ArtifactRetentionUncertain
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.services import ServiceRejected, service
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime import Plugin
+from nemc_runtime.artifacts import ArtifactRetentionUncertain
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.services import ServiceRejected, service
+from nemc_runtime.storage import CommitUncertain
 from neomega_world import Region, container_slots, digest, position
 
 from fatalder_adapter import FatalderTasks

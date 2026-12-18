@@ -3,7 +3,7 @@ import base64
 import json
 import os
 
-from neomega_runtime.services import service, ServiceRejected
+from nemc_runtime.services import service, ServiceRejected
 from neomega_world import (
     Region,
     container_slots,

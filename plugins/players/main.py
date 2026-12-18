@@ -11,7 +11,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from neomega_runtime import (AmbiguousPlayer, Event, Plugin, PluginContext, PlayerNotFound,
+from nemc_runtime import (AmbiguousPlayer, Event, Plugin, PluginContext, PlayerNotFound,
                              ServiceRejected, service)
 
 MAX_NAMES = 5

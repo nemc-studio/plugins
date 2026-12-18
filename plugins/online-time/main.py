@@ -13,11 +13,11 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 import json
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, ProtocolError, ServiceRejected, player_target)
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.storage import CommitUncertain
 
 BATCH = 255  # 每批玩家数；再加上排行键，正好是一次最多读取的 256 个键。
 TOP = 10

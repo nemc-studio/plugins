@@ -8,12 +8,12 @@ import os
 import time
 import uuid
 
-from neomega_runtime import Plugin, ServiceRejected, service
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.players import player_target
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
-from neomega_runtime.storage import CommitUncertain
+from nemc_runtime import Plugin, ServiceRejected, service
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.players import player_target
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.storage import CommitUncertain
 
 SCHEMA_VERSION = 1
 MAX_EXPIRY_CLEANUP = 16

@@ -14,7 +14,7 @@ from library_bundle import bundled_files
 from wheel_targets import validate_lock, validate_runtime_target
 
 try:
-    from neomega_runtime.config_schema import check_config_schema
+    from nemc_runtime.config_schema import check_config_schema
 except ImportError:
     check_config_schema = None
 

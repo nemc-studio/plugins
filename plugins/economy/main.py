@@ -11,13 +11,13 @@ from datetime import datetime, timedelta, timezone
 import re
 from uuid import uuid4
 
-from neomega_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
+from nemc_runtime import (AmbiguousPlayer, ChatRouter, Event, Plugin, PluginContext,
                              PlayerNotFound, ServiceRejected, service)
-from neomega_runtime.http import ProtocolError
-from neomega_runtime.managed import IPCError, IPCRejected
-from neomega_runtime.operations import (OperationSubmissionError, OperationSubmissionTimeout,
+from nemc_runtime.http import ProtocolError
+from nemc_runtime.managed import IPCError, IPCRejected
+from nemc_runtime.operations import (OperationSubmissionError, OperationSubmissionTimeout,
                                       OperationWaitTimeout)
-from neomega_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
+from nemc_runtime.services import ServiceFailed, ServiceUncertain, ServiceWaitTimeout
 
 RECENT = 20
 WAIT = 35  # 动作期限 30 秒，多等几秒回应。

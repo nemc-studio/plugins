@@ -12,7 +12,7 @@ python3 tools/catalog-release.py \
 
 工具核对包名和 manifest 身份/版本，计算 SHA-256，从 ZIP 内 manifest 复制 `permissions`、`subscriptions`、runtime、Host API、Worker 协议、依赖和存在的平台/最低 Host 版本字段作为发现元数据。`--source-ref` 与 `--source-path` 必须成对提供，生成固定来源记录；本地旧式调用可省略，正式 workflow 始终提供。未声明的最低 Host 版本不猜测填写。可用 `--permission-purposes /path/to/reviewed-purposes.json` 添加权限用途字符串映射；该说明不改变包内声明或 Host 授权。工具只准备本地索引，不创建 Release，不自动收录目录中的其他 ZIP。已有相同条目可重复运行，不同内容必须增加版本。
 
-先将原始 ZIP 上传至 `OmineDev/neomega-plugins` 的 `<plugin_id>-v<version>` GitHub Release，工件名 `<plugin_id>-<version>.zip`。验证公开工件与索引哈希一致后，通过审核提交 `catalog/index.json`。客户端读取固定官方索引，不接受任意第三方目录。镜像根地址下保持 `<plugin_id>-v<version>/<plugin_id>-<version>.zip`，字节和哈希完全相同。
+先将原始 ZIP 上传至 `nemc-studio/plugins` 的 `<plugin_id>-v<version>` GitHub Release，工件名 `<plugin_id>-<version>.zip`。验证公开工件与索引哈希一致后，通过审核提交 `catalog/index.json`。客户端读取固定官方索引，不接受任意第三方目录。镜像根地址下保持 `<plugin_id>-v<version>/<plugin_id>-<version>.zip`，字节和哈希完全相同。
 
 更新目录只提供发现，新版本不会自动安装或启动。实际安装继续经过 neomega-framework 的 ZIP 私有文件限制和 Host 校验；离线安装和自动测试不证明实服业务成功。
 
@@ -39,7 +39,7 @@ python3 tools/catalog-release.py --merge-index dist/release/index.json \
 
 ## 前置生态完整制品
 
-六个能力库位于 `libraries/<import_package>/`，目录本身就是导入包。每个库提交 `library.json`，字段为 `name`、`version`、`license`、明确文件列表 `files` 和库名数组 `dependencies`；文件列表必须含完整 `LICENSE`。运行时由 Host 提供的 `neomega_runtime` 不随包复制。插件 `release.json.libraries` 声明需要的库；库依赖拓扑自动展开，循环依赖拒绝。
+六个能力库位于 `libraries/<import_package>/`，目录本身就是导入包。每个库提交 `library.json`，字段为 `name`、`version`、`license`、明确文件列表 `files` 和库名数组 `dependencies`；文件列表必须含完整 `LICENSE`。运行时由 Host 提供的 `nemc_runtime` 不随包复制。插件 `release.json.libraries` 声明需要的库；库依赖拓扑自动展开，循环依赖拒绝。
 
 ```sh
 python3 tools/lock-libraries.py plugins/<目录>
@@ -71,13 +71,13 @@ python3 tools/vendor-wheels.py --requirements requirements.lock \
 
 不能在 schema 表达的长度、数量、跨字段约束保留在 provider 输入校验中；不要为了通过制品检查删除真实业务校验。可空可选字段优先表达为不在 `required` 中的字段，而不是联合类型。Host API `min_minor` 必须来自真正使用的能力及目标框架常量，不能照抄 SDK 包版本或市场里其他制品的值。
 
-完整构建可追加 `--checker /path/to/neomega-plugin-check`，将当前目标 Host 的逐包真实回执写入 `compatibility.json`，包括失败原因；不会用 SDK 版本替代 Host 判断，也不会为通过检查改写既有发布包。`bundle.json` 保留每项 ZIP 字节数、manifest 摘要及存在时的 library lock 摘要；`SHA256SUMS` 只记录真正生成的制品。历史包与本次修改包分别解释检查结果。
+完整构建可追加 `--checker /path/to/nemc-plugin-check`，将当前目标 Host 的逐包真实回执写入 `compatibility.json`，包括失败原因；不会用 SDK 版本替代 Host 判断，也不会为通过检查改写既有发布包。`bundle.json` 保留每项 ZIP 字节数、manifest 摘要及存在时的 library lock 摘要；`SHA256SUMS` 只记录真正生成的制品。历史包与本次修改包分别解释检查结果。
 
 若验证使用源码 SDK，再追加 `--sdk-source /path/to/sdk/python`，兼容矩阵记录 SDK Python 源码内容摘要和 Git revision，不写入本机路径。源码没有独立包版本时 `version` 保持 `null`，不能用 Host API minor 冒充 SDK 发行版本；未指定源码时保持未知。
 
 ### Host 与 SDK 的同套交付
 
-指定 `--sdk-source` 时，工具同时生成版本由 Git revision 与内容摘要固定的 SDK ZIP，包含 `neomega_runtime` 的 Python、类型及协议资源、README、`source.lock.json`。不把私有 Host 全仓源码混入 SDK。已存在的许可证通过 `--sdk-license` 纳入；上游未声明许可则保留 `NOTICE.txt` 与 `license_status: not_declared`，不虚构开源授权。
+指定 `--sdk-source` 时，工具同时生成版本由 Git revision 与内容摘要固定的 SDK ZIP，包含 `nemc_runtime` 的 Python、类型及协议资源、README、`source.lock.json`。不把私有 Host 全仓源码混入 SDK。已存在的许可证通过 `--sdk-license` 纳入；上游未声明许可则保留 `NOTICE.txt` 与 `license_status: not_declared`，不虚构开源授权。
 
 Host 二进制由框架正常构建后用 `--host-binary <binary> --host-target linux-amd64 --host-revision <commit>` 纳入同套制品；`target` 必须是该二进制实际的 GOOS/GOARCH。工具复制二进制并记录摘要，不进行交叉编译，也不自动公开发布。Host/SDK 都记入 `bundle.json` 的 `components` 和同一个 `SHA256SUMS`。
 

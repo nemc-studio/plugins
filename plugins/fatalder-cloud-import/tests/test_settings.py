@@ -4,9 +4,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from neomega_runtime.config import load_config
-from neomega_runtime.config_errors import ConfigError
-from neomega_runtime.config_schema import check_config_schema, schema_for_config
+from nemc_runtime.config import load_config
+from nemc_runtime.config_errors import ConfigError
+from nemc_runtime.config_schema import check_config_schema, schema_for_config
 
 from fatalder_plugin.settings import Settings
 

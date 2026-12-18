@@ -9,10 +9,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from neomega_runtime import Event, PluginContext
-from neomega_runtime.config import load_config
-from neomega_runtime.config_schema import check_config_schema, schema_for_config
-from neomega_runtime.operations import Operations
+from nemc_runtime import Event, PluginContext
+from nemc_runtime.config import load_config
+from nemc_runtime.config_schema import check_config_schema, schema_for_config
+from nemc_runtime.operations import Operations
 from main import Settings, Tpa, match
 
 ROSTER = [{'name': 'Steve', 'uuid': 'u1', 'xuid': '1'},
@@ -267,7 +267,7 @@ class TpaTests(unittest.IsolatedAsyncioTestCase):
             return await host.call(method, payload, timeout=timeout)
 
         peer = SimpleNamespace(call=call_with_caps)
-        with tempfile.TemporaryDirectory() as tmp, patch('neomega_runtime.plugin.Worker', DriveWorker):
+        with tempfile.TemporaryDirectory() as tmp, patch('nemc_runtime.plugin.Worker', DriveWorker):
             await Tpa().serve(peer, data_dir=tmp)
         self.assertEqual([c['event_id'] for c in host.commits], ['ev1'])
 

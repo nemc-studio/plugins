@@ -9,11 +9,11 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-from neomega_runtime import PluginContext, ServiceRejected
-from neomega_runtime.config import load_config
-from neomega_runtime.config_errors import ConfigError
-from neomega_runtime.config_schema import check_config_schema, validate_config
-from neomega_runtime.managed import IPCError, IPCRejected, ManagedPeer
+from nemc_runtime import PluginContext, ServiceRejected
+from nemc_runtime.config import load_config
+from nemc_runtime.config_errors import ConfigError
+from nemc_runtime.config_schema import check_config_schema, validate_config
+from nemc_runtime.managed import IPCError, IPCRejected, ManagedPeer
 
 from main import Settings, WorldTools
 
@@ -643,7 +643,7 @@ class WorldToolsServeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_oversized_state_budget_does_not_mutate_memory(self):
         # Verify check_budget rejects BEFORE mutating self.tasks / remote_calls.
-        from neomega_runtime.operations import Operations
+        from nemc_runtime.operations import Operations
         ctx = PluginContext(SimpleNamespace(peer=self.peer, log=logging.getLogger('wt-test')), Path(self.tmp.name))
         ctx._operations = Operations(self.peer, self.host.session)
         ctx.config = SimpleNamespace(max_tasks=256, max_blocks=262144, max_steps=1024, max_state_bytes=100)
@@ -699,7 +699,7 @@ class WorldToolsUnitTests(unittest.IsolatedAsyncioTestCase):
             peer = SimpleNamespace(call=call_peer)
             worker = SimpleNamespace(peer=peer, log=logging.getLogger('wt-unit'), spawn=lambda coro, name=None: spawned.append(asyncio.create_task(coro)) or spawned[-1])
             ctx = PluginContext(worker, Path(tmp))
-            from neomega_runtime.operations import Operations
+            from nemc_runtime.operations import Operations
             ctx._operations = Operations(peer, 'sess-1')
             ctx.config = Settings()
             await plugin.on_start(ctx)
